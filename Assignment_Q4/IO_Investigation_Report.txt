@@ -1,0 +1,20 @@
+File Access and I/O Investigation Report
+
+1. Open Files:
+The lsof command listed files currently opened by active processes.
+
+2. Resource Limits:
+The ulimit -a command displayed the shell's resource limits.
+
+3. Output Redirection:
+The > operator redirected output to output.txt.
+The >> operator appended additional text to the same file.
+
+4. Error Redirection:
+The 2> operator redirected error messages to error.txt.
+
+5. Standard Output and Error:
+The ls command saved normal output to list.txt and errors to errors.txt.
+
+Conclusion:
+Linux supports flexible input/output redirection, allowing output and errors to be managed independently.

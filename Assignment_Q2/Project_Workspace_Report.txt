@@ -1,0 +1,34 @@
+Project Workspace Report
+
+1. Directory Structure:
+=> touch - creates new files
+ProjectWorkspace
+=>project.txt
+=>doc.txt
+
+2. Permissions Before Modification:
+=>ls -l - This command displays the permissions, owner, group, and size of each file.
+total 0
+-rw-rw-r-- 1 gowtham gowtham 0 Jul  3 20:52 doc.txt
+-rw-rw-r-- 1 gowtham gowtham 0 Jul  3 20:52 project.txt
+
+
+3. Permissions After Modification:
+=> chmod - changes file permissions to control who can read, write, or execute the files.
+project.txt : 640
+doc.txt : 600
+total 0
+-rw------- 1 gowtham gowtham 0 Jul  3 20:52 doc.txt
+-rw-r----- 1 gowtham gowtham 0 Jul  3 20:52 project.txt
+
+4. Ownership:
+Files are owned by the current user and group.
+
+5. Umask:
+shows the default permission mask used when new files and directories are created.
+0002
+
+
+Observations:
+The workspace was created successfully. File permissions were tightened using chmod to restrict unauthorized access. The current ownership and umask settings help protect project files while allowing the owner full control.
+

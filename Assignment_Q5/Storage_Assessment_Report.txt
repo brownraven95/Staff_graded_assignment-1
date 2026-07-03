@@ -1,0 +1,72 @@
+Storage Health Assessment Report
+
+=>lsblk - The lsblk command lists all available storage devices, partitions, and their mount points.
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0         7:0    0  19.6M  1 loop /snap/desktop-security-center/150
+loop1         7:1    0     4K  1 loop /snap/bare/5
+loop2         7:2    0  66.8M  1 loop /snap/core24/1587
+loop3         7:3    0  16.5M  1 loop /snap/firmware-updater/226
+loop4         7:4    0 273.7M  1 loop /snap/firefox/8107
+loop5         7:5    0 606.1M  1 loop /snap/gnome-46-2404/153
+loop6         7:6    0  91.7M  1 loop /snap/gtk-common-themes/1535
+loop7         7:7    0   395M  1 loop /snap/mesa-2404/1165
+loop8         7:8    0  18.8M  1 loop /snap/prompting-client/204
+loop9         7:9    0  15.7M  1 loop /snap/snap-store/1367
+loop10        7:10   0  49.3M  1 loop /snap/snapd/26865
+loop11        7:11   0   580K  1 loop /snap/snapd-desktop-integration/361
+nvme0n1     259:0    0 476.9G  0 disk 
+├─nvme0n1p1 259:1    0   260M  0 part /boot/efi
+├─nvme0n1p2 259:2    0    16M  0 part 
+├─nvme0n1p3 259:3    0 427.1G  0 part 
+├─nvme0n1p4 259:4    0   729M  0 part 
+└─nvme0n1p5 259:5    0  48.8G  0 part /
+
+=>df -h - The df -h command displays the disk space usage of all mounted filesystems in a human-readable format.
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           2.6G  4.0M  2.6G   1% /run
+/dev/nvme0n1p5   48G   12G   34G  26% /
+tmpfs           6.5G   46M  6.5G   1% /dev/shm
+efivarfs        192K   77K  111K  42% /sys/firmware/efi/efivars
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           6.5G  4.5M  6.5G   1% /tmp
+/dev/nvme0n1p1  256M  120M  137M  47% /boot/efi
+tmpfs           1.3G  128K  1.3G   1% /run/user/1000
+
+=> du -sh . - The du -sh . command displays the total size of the current directory in a human-readable format.
+4.0K	.
+
+=>df -i - The df -i command displays inode usage for each mounted filesystem. Inodes store metadata about files, and running out of inodes can prevent new files from being created even if disk space is available.
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+tmpfs           819200   1681  817519    1% /run
+/dev/nvme0n1p5 3203072 218634 2984438    7% /
+tmpfs          1692418    117 1692301    1% /dev/shm
+efivarfs             0      0       0     - /sys/firmware/efi/efivars
+none              1024      1    1023    1% /run/credentials/systemd-journald.service
+none              1024      1    1023    1% /run/credentials/systemd-resolved.service
+tmpfs          1048576    122 1048454    1% /tmp
+/dev/nvme0n1p1       0      0       0     - /boot/efi
+tmpfs           338483    182  338301    1% /run/user/1000
+
+1. Storage Devices:
+The lsblk command listed all available storage devices and partitions.
+
+2. Mounted Filesystems:
+The df -h command displayed the mounted filesystems along with their total, used, and available disk space.
+
+3. Current Directory Size:
+The du -sh . command showed the total size of the current working directory.
+
+4. Inode Usage:
+The df -i command displayed inode usage for all mounted filesystems.
+
+Observations:
+- The storage devices and partitions were successfully detected.
+- Disk space utilization was checked using df -h.
+- The current directory occupies a small amount of storage.
+- Inode usage is within normal limits.
+
+Recommendations:
+- Regularly monitor disk space and inode usage.
+- Remove unnecessary files to free storage.
+- Back up important data periodically.

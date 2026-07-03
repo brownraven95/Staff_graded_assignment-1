@@ -1,0 +1,42 @@
+Linux Environment Verification Report
+
+1. Username:
+whoami - Gives the username of current logged in user.
+Output: gowtham
+
+2. Groups:
+groups - Gives a list of every group the current user is a part of.
+Output: gowtham adm cdrom sudo dip plugdev users lpadmin lxd
+
+3. Current Shell:
+echo $SHELL - Displays which shell is being used by the current user.
+Output: /bin/bash
+
+4. Current Working Directory:
+pwd - Prints the full path of current working directory
+Output: /home/gowtham/Assignment_Q1
+
+5. Files and Directories:
+ls -la - Lists all files and directories, including hidden ones
+Output: total 8
+drwxrwxr-x  2 gowtham gowtham 4096 Jul  3 18:56 .
+drwxr-x--- 17 gowtham gowtham 4096 Jul  3 18:56 ..
+
+6. Network Connectivity:
+ping -c 4 google.com - Sends 4 packets to test the internet connection if 4 are received back it means the user has internet.
+Output:
+PING google.com (2404:6800:4007:807::200e) 56 data bytes
+64 bytes from pnmaaa-ao-in-x0e.1e100.net (2404:6800:4007:807::200e): icmp_seq=1 ttl=117 time=208 ms
+64 bytes from pnmaaa-ao-in-x0e.1e100.net (2404:6800:4007:807::200e): icmp_seq=2 ttl=117 time=231 ms
+64 bytes from pnmaaa-ao-in-x0e.1e100.net (2404:6800:4007:807::200e): icmp_seq=3 ttl=117 time=253 ms
+64 bytes from pnmaaa-ao-in-x0e.1e100.net (2404:6800:4007:807::200e): icmp_seq=4 ttl=117 time=276 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 208.192/242.012/275.565/25.019 ms
+
+Observations:
+- Successfully verified the Linux environment.
+- The current shell is functioning correctly.
+- The working directory is accessible.
+- Network connectivity is operational.

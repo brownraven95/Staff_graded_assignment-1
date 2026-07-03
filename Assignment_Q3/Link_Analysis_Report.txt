@@ -1,0 +1,26 @@
+Link Analysis Report
+echo "SGAssignment" > file1.txt - creates a file and enters SGAssignment in it
+
+ln file1.txt hardlink.txt - Creates a hard link that points to the same data on the disk as the original file.
+
+ln -s original.txt symlink.txt - Creates a symbolic (soft) link that points to the path of the original file.
+
+1. Original File:
+file1.txt
+
+2. Hard Link:
+hardlink.txt
+
+3. Symbolic Link:
+symlink.txt
+
+4. Inode Observation:
+The original file and hard link shared the same inode number.
+The symbolic link had a different inode number.
+
+5. Result After Deleting Original File:
+The hard link continued to work because it referenced the same inode.
+The symbolic link became broken because the original file path no longer existed.
+
+Conclusion:
+Hard links point directly to the file's data, while symbolic links point to the file's pathname.
